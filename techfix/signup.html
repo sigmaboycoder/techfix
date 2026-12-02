@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Create account | TechFix Mobile Accessories</title>
+<meta name="description" content="Create a free TechFix account to check out faster and track your orders.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f45ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f45ff'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='%23ffd21f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('tf_theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();
+window.TF=window.TF||{};
+TF.imgFail=function(e){e.onerror=null;e.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#2f45ff"/><polygon points="215,70 135,215 195,215 180,330 270,185 210,185" fill="#ffd21f"/></svg>')};
+</script>
+</head>
+<body data-page="signup" data-nav="">
+<main class="auth" id="main">
+  <section class="auth-art">
+    <a class="brand" href="index.html"><span class="brand-mark"><i data-icon="zap"></i></span><span>TechFix<small>Mobile Accessories</small></span></a>
+    <div>
+      <div class="art-batt"><div class="row"><span>New member bonus</span><span>10% off</span></div><div class="batt"><i style="width:100%"></i></div></div>
+      <h2>Join TechFix and fully charge your first order.</h2>
+      <p>Create an account to save your address, follow your parcel and get 10% off with code TECHFIX10.</p>
+      <div class="chips-art"><span><i data-icon="gift"></i>10% off your first order</span><span><i data-icon="heart"></i>Save your wishlist</span></div>
+    </div>
+  </section>
+
+  <section class="auth-form">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" style="position:absolute;right:16px;top:16px"></button>
+    <div class="auth-box">
+      <h1>Create your account</h1>
+      <p>Already registered? <a class="link" href="login.html">Log in</a></p>
+      <div class="alert" id="signupAlert" hidden></div>
+      <form id="signupForm" novalidate>
+        <div class="field"><label for="sname">Full name</label><input id="sname" name="fullName" required minlength="3" autocomplete="name" data-label="Full name" placeholder="Juan Dela Cruz"></div>
+        <div class="row2">
+          <div class="field"><label for="suser">Username</label><input id="suser" name="username" required pattern="[A-Za-z0-9_]{4,20}" autocomplete="username" data-label="Username" data-pattern-msg="Use 4 to 20 letters, numbers or underscores." placeholder="juan_dc"></div>
+          <div class="field"><label for="semail">Email</label><input id="semail" name="email" type="email" required autocomplete="email" data-label="Email" placeholder="you@email.com"></div>
+        </div>
+        <div class="field"><label for="spw">Password</label><div class="pw"><input id="spw" name="password" type="password" required minlength="8" autocomplete="new-password" data-label="Password"><button class="toggle" type="button" aria-label="Show password"></button></div>
+          <div class="strength"><i id="strengthBar"></i></div><span class="strength-txt" id="strengthTxt">Use 8+ characters with letters and numbers.</span></div>
+        <div class="field"><label for="scon">Confirm password</label><div class="pw"><input id="scon" name="confirm" type="password" required autocomplete="new-password" data-label="Confirm password"><button class="toggle" type="button" aria-label="Show password"></button></div></div>
+        <div class="field"><label class="check"><input type="checkbox" id="sterms" required data-label="Terms"><span>I agree to the terms and understand this is a school demo (no real payments).</span></label></div>
+        <button class="btn block lg" type="submit" id="signupBtn">Create account</button>
+      </form>
+      <p style="margin:22px 0 0;text-align:center"><a class="link" href="index.html">Back to the shop</a></p>
+    </div>
+  </section>
+</main>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

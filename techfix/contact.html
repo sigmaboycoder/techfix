@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Contact TechFix | Ask a technician</title>
+<meta name="description" content="Questions about fit, orders or bulk purchases? Message the TechFix team or visit our Manila shop.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f45ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f45ff'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='%23ffd21f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('tf_theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();
+window.TF=window.TF||{};
+TF.imgFail=function(e){e.onerror=null;e.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#2f45ff"/><polygon points="215,70 135,215 195,215 180,330 270,185 210,185" fill="#ffd21f"/></svg>')};
+</script>
+</head>
+<body data-page="contact" data-nav="contact">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+  <p><i data-icon="truck"></i><span>Free shipping over ₱1,500. <span class="long">Use code <b>TECHFIX10</b> for 10% off.</span></span></p>
+  <p class="clock" id="clock" aria-label="Current date and time"></p>
+</div></div>
+<header class="site-header" id="siteHeader"><div class="wrap nav">
+  <a class="brand" href="index.html" aria-label="TechFix home"><span class="brand-mark"><i data-icon="zap"></i></span><span>TechFix<small>Mobile Accessories</small></span></a>
+  <nav class="menu" id="menu" aria-label="Main navigation">
+    <a href="index.html" data-nav="home">Home</a>
+    <a href="products.html" data-nav="shop">Shop</a>
+    <a href="about.html" data-nav="about">About</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
+    <a class="m-only m-acct" href="login.html">Log in</a>
+    <a class="m-only" href="account.html#wishlist">Wishlist</a>
+  </nav>
+  <button class="icon-btn menu-close" id="menuClose" aria-label="Close menu"><i data-icon="x"></i></button>
+  <div class="nav-actions">
+    <form class="hsearch" action="products.html" role="search"><input type="search" name="q" placeholder="Search accessories" aria-label="Search products"><button type="submit" aria-label="Search"><i data-icon="search"></i></button></form>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
+    <a class="icon-btn" href="account.html#wishlist" aria-label="Wishlist"><i data-icon="heart"></i><span class="badge" id="wishCount" data-n="0"></span></a>
+    <a class="icon-btn" href="cart.html" aria-label="Shopping cart"><i data-icon="cart"></i><span class="badge" id="cartCount" data-n="0"></span></a>
+    <div class="userbox" id="userBox"><a class="btn sm" href="login.html">Log in</a></div>
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i data-icon="menu"></i></button>
+  </div>
+</div></header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+    <h1>Talk to a technician</h1>
+    <p>Not sure what fits your phone, or need help with an order? Send a message and we reply within one business day.</p>
+  </div></section>
+
+  <section class="section tight">
+    <div class="wrap contact-grid">
+      <aside class="card" style="padding:12px 26px">
+        <div class="info-item"><span class="ic"><i data-icon="pin"></i></span><div><b>Visit our shop</b><span>45 Rizal Avenue, Sta. Cruz<br>Manila 1003, Philippines</span></div></div>
+        <div class="info-item"><span class="ic"><i data-icon="phone"></i></span><div><b>Call or text</b><span>0917 555 0100</span></div></div>
+        <div class="info-item"><span class="ic"><i data-icon="mail"></i></span><div><b>Email</b><span>support@techfix.ph</span></div></div>
+        <div class="info-item"><span class="ic"><i data-icon="clock"></i></span><div><b>Shop hours</b><span>Mon to Sat, 9 AM to 8 PM<br>Sunday, 10 AM to 6 PM</span><br><span id="openNow" class="open"></span></div></div>
+      </aside>
+
+      <div class="card" style="padding:30px">
+        <h2 style="font-size:1.5rem">Send us a message</h2>
+        <div class="alert ok" id="cOk" hidden role="status"></div>
+        <form id="contactForm" novalidate>
+          <div class="row2">
+            <div class="field"><label for="cName">Full name</label><input id="cName" name="name" required minlength="3" autocomplete="name" data-label="Full name" placeholder="Juan Dela Cruz"></div>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" required autocomplete="email" data-label="Email" placeholder="you@email.com"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="cPhone">Mobile number <span class="muted" style="font-weight:400">(optional)</span></label><input id="cPhone" name="phone" type="tel" autocomplete="tel" data-label="Mobile number" placeholder="0917 123 4567"></div>
+            <div class="field"><label for="cTopic">Topic</label><select id="cTopic" name="topic" required data-label="Topic"><option>Product question</option><option>Order help</option><option>Warranty or return</option><option>Bulk order</option><option>Something else</option></select></div>
+          </div>
+          <div class="field"><label for="cMsg">Message <span class="counter" id="cCount">0 / 500</span></label><textarea id="cMsg" name="message" required maxlength="500" data-label="Message" placeholder="Tell us your phone model and what you are looking for."></textarea></div>
+          <button class="btn lg" type="submit"><i data-icon="mail"></i>Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt"><div class="wrap" style="max-width:820px">
+    <div class="sec-head"><div><h2>Quick answers</h2></div></div>
+    <div class="faq">
+      <details><summary>Can I change my delivery address after ordering?<i data-icon="down"></i></summary><p>Yes, while the order is still Pending or Processing. Message us with your order number and the new address.</p></details>
+      <details><summary>Do you offer bulk or office discounts?<i data-icon="down"></i></summary><p>Yes. For 20 or more units of the same item, choose "Bulk order" above and we will send a quote.</p></details>
+      <details><summary>Can I pick up my order at the shop?<i data-icon="down"></i></summary><p>Pickup is available at our Manila shop during opening hours. Mention it in your order notes and we will message you when it is ready.</p></details>
+    </div>
+  </div></section>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="index.html"><span class="brand-mark"><i data-icon="zap"></i></span><span>TechFix<small>Mobile Accessories</small></span></a>
+      <p>Cases, chargers, cables and audio picked and tested by phone repair technicians in Manila.</p>
+      <div class="pay-logos" aria-label="Accepted payments"><span>GCash</span><span>Maya</span><span>Visa</span><span>COD</span></div></div>
+    <div><h4>Shop</h4><a href="products.html?cat=cases">Phone cases</a><a href="products.html?cat=chargers">Chargers</a><a href="products.html?cat=audio">Audio</a><a href="products.html?sale=1">On sale</a></div>
+    <div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a href="signup.html">Create account</a></div>
+    <div><h4>Get 10% off your first order</h4><p>Join the list for restock alerts and deals. No spam.</p>
+      <form class="nl" id="nlForm" novalidate><input type="email" id="nlEmail" placeholder="you@email.com" aria-label="Email address"><button class="btn signal sm" type="submit">Join</button></form>
+      <div class="nl-msg" id="nlMsg" role="status"></div></div>
+  </div>
+  <div class="fbottom"><span>© <span id="yr">2026</span> TechFix Mobile Accessories. School project, no real orders or payments.</span><span><a href="admin/index.html" style="display:inline;color:inherit">Admin dashboard</a></span></div>
+</div></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

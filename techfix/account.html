@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>My account | TechFix Mobile Accessories</title>
+<meta name="description" content="Manage your profile, track orders and view your wishlist.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f45ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f45ff'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='%23ffd21f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('tf_theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();
+window.TF=window.TF||{};
+TF.imgFail=function(e){e.onerror=null;e.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#2f45ff"/><polygon points="215,70 135,215 195,215 180,330 270,185 210,185" fill="#ffd21f"/></svg>')};
+</script>
+</head>
+<body data-page="account" data-nav="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+  <p><i data-icon="truck"></i><span>Free shipping over ₱1,500. <span class="long">Use code <b>TECHFIX10</b> for 10% off.</span></span></p>
+  <p class="clock" id="clock" aria-label="Current date and time"></p>
+</div></div>
+<header class="site-header" id="siteHeader"><div class="wrap nav">
+  <a class="brand" href="index.html" aria-label="TechFix home"><span class="brand-mark"><i data-icon="zap"></i></span><span>TechFix<small>Mobile Accessories</small></span></a>
+  <nav class="menu" id="menu" aria-label="Main navigation">
+    <a href="index.html" data-nav="home">Home</a>
+    <a href="products.html" data-nav="shop">Shop</a>
+    <a href="about.html" data-nav="about">About</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
+    <a class="m-only m-acct" href="login.html">Log in</a>
+    <a class="m-only" href="account.html#wishlist">Wishlist</a>
+  </nav>
+  <button class="icon-btn menu-close" id="menuClose" aria-label="Close menu"><i data-icon="x"></i></button>
+  <div class="nav-actions">
+    <form class="hsearch" action="products.html" role="search"><input type="search" name="q" placeholder="Search accessories" aria-label="Search products"><button type="submit" aria-label="Search"><i data-icon="search"></i></button></form>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
+    <a class="icon-btn" href="account.html#wishlist" aria-label="Wishlist"><i data-icon="heart"></i><span class="badge" id="wishCount" data-n="0"></span></a>
+    <a class="icon-btn" href="cart.html" aria-label="Shopping cart"><i data-icon="cart"></i><span class="badge" id="cartCount" data-n="0"></span></a>
+    <div class="userbox" id="userBox"><a class="btn sm" href="login.html">Log in</a></div>
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i data-icon="menu"></i></button>
+  </div>
+</div></header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>My account</span></nav>
+    <h1>My account</h1>
+  </div></section>
+  <section class="section tight"><div class="wrap acct">
+    <aside class="card side" aria-label="Account menu">
+      <div class="me"><span class="avatar" id="meAv" style="cursor:default"></span><span><b id="meName" style="display:block"></b><span class="muted" id="meMail" style="font-size:.82rem"></span></span></div>
+      <a href="#profile" data-tab="profile"><i data-icon="user"></i>Profile</a>
+      <a href="#orders" data-tab="orders"><i data-icon="box"></i>My orders</a>
+      <a href="#wishlist" data-tab="wishlist"><i data-icon="heart"></i>Wishlist</a>
+      <a href="#security" data-tab="security"><i data-icon="lock"></i>Password</a>
+      <a href="admin/index.html" id="adminLink" hidden><i data-icon="layout"></i>Admin dashboard</a>
+      <button id="side-logout"><i data-icon="logout"></i>Log out</button>
+    </aside>
+
+    <div>
+      <section class="pane" id="pane-profile">
+        <div class="card panel"><h2>Profile details</h2>
+          <form id="profileForm" novalidate>
+            <div class="row2">
+              <div class="field"><label for="p_fullName">Full name</label><input id="p_fullName" required minlength="3" data-label="Full name"></div>
+              <div class="field"><label for="p_username">Username</label><input id="p_username" required pattern="[A-Za-z0-9_]{4,20}" data-label="Username" data-pattern-msg="Use 4 to 20 letters, numbers or underscores."></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="p_email">Email</label><input id="p_email" type="email" required data-label="Email"></div>
+              <div class="field"><label for="p_phone">Mobile number</label><input id="p_phone" type="tel" data-label="Mobile number" placeholder="0917 123 4567"></div>
+            </div>
+            <div class="field"><label for="p_address">Street address</label><input id="p_address" data-label="Street address"></div>
+            <div class="row3">
+              <div class="field"><label for="p_city">City</label><input id="p_city"></div>
+              <div class="field"><label for="p_province">Province</label><input id="p_province"></div>
+              <div class="field"><label for="p_zip">ZIP code</label><input id="p_zip" pattern="\d{4}|" maxlength="4" data-label="ZIP code" data-pattern-msg="ZIP code is 4 digits."></div>
+            </div>
+            <button class="btn" type="submit">Save changes</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="pane" id="pane-orders" hidden>
+        <h2 style="font-size:1.4rem;margin-bottom:18px">My orders</h2>
+        <div id="orderList"></div>
+      </section>
+
+      <section class="pane" id="pane-wishlist" hidden>
+        <h2 style="font-size:1.4rem;margin-bottom:18px">Wishlist</h2>
+        <div class="grid p3" id="wishGrid"></div>
+      </section>
+
+      <section class="pane" id="pane-security" hidden>
+        <div class="card panel" style="max-width:520px"><h2>Change password</h2>
+          <form id="pwForm" novalidate>
+            <div class="field"><label for="s_cur">Current password</label><div class="pw"><input id="s_cur" type="password" required data-label="Current password" autocomplete="current-password"><button class="toggle" type="button" aria-label="Show password"></button></div></div>
+            <div class="field"><label for="s_new">New password</label><div class="pw"><input id="s_new" type="password" required minlength="8" data-label="New password" autocomplete="new-password"><button class="toggle" type="button" aria-label="Show password"></button></div></div>
+            <div class="field"><label for="s_con">Confirm new password</label><div class="pw"><input id="s_con" type="password" required data-label="Confirmation" autocomplete="new-password"><button class="toggle" type="button" aria-label="Show password"></button></div></div>
+            <button class="btn" type="submit">Update password</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div></section>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="index.html"><span class="brand-mark"><i data-icon="zap"></i></span><span>TechFix<small>Mobile Accessories</small></span></a>
+      <p>Cases, chargers, cables and audio picked and tested by phone repair technicians in Manila.</p>
+      <div class="pay-logos" aria-label="Accepted payments"><span>GCash</span><span>Maya</span><span>Visa</span><span>COD</span></div></div>
+    <div><h4>Shop</h4><a href="products.html?cat=cases">Phone cases</a><a href="products.html?cat=chargers">Chargers</a><a href="products.html?cat=audio">Audio</a><a href="products.html?sale=1">On sale</a></div>
+    <div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a href="signup.html">Create account</a></div>
+    <div><h4>Get 10% off your first order</h4><p>Join the list for restock alerts and deals. No spam.</p>
+      <form class="nl" id="nlForm" novalidate><input type="email" id="nlEmail" placeholder="you@email.com" aria-label="Email address"><button class="btn signal sm" type="submit">Join</button></form>
+      <div class="nl-msg" id="nlMsg" role="status"></div></div>
+  </div>
+  <div class="fbottom"><span>© <span id="yr">2026</span> TechFix Mobile Accessories. School project, no real orders or payments.</span><span><a href="admin/index.html" style="display:inline;color:inherit">Admin dashboard</a></span></div>
+</div></footer>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
